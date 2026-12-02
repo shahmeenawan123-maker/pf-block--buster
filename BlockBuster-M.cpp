@@ -141,7 +141,7 @@ void readEvents(sf::RenderWindow& window)
 //================================CODING PART FINALLY================================
 
 
-void clearbricks()
+void clearBricks()
 {
     for (int i = 0;i < ROWS;i++)
     {
@@ -151,10 +151,10 @@ void clearbricks()
         }
     }
 }
-bool loadlevel()
+bool loadLevel()
 {
     int rows,cols;
-    ifstream fin("Level.txt");
+    ifstream fin("level.txt");
 
     if (!fin)
     {
@@ -162,9 +162,10 @@ bool loadlevel()
     }
     else
     {
-        clearbricks();
+        clearBricks();
         int read;
         fin >> rows>> cols;
+        if (!fin) return false;
 
         if ((rows > ROWS) || (rows <= 0) || (cols > COLS) || (cols <= 0))
             return false;
@@ -178,9 +179,26 @@ bool loadlevel()
                 {
                     return false;
                 }
+                if ((read > 3) || (read < 0))
+                    return false;
                 bricks[i][j] = read;
             }
           
+        }
+    }
+    return true;
+}
+
+void drawBricks(sf::RenderWindow& window)
+{
+    for (int i = 0;i < ROWS;i++)
+    {
+        for (int j = 0;j < COLS;j++)
+        {
+            if (bricks[i][j] != 0)
+            {
+                drawBrick(window, i, j, bricks[i][j]);
+            }
         }
     }
 }
