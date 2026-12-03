@@ -202,3 +202,19 @@ void drawBricks(sf::RenderWindow& window)
         }
     }
 }
+
+void movePaddle()
+{
+    if (rightHeld())
+        paddleX = paddleX + PADDLE_SPEED;
+
+    if (leftHeld())
+        paddleX=paddleX - PADDLE_SPEED;
+
+    //clamping step.
+    if (paddleX+paddleW>WIN_W)
+        paddleX = WIN_W-paddleW;
+
+    if (paddleX<0)
+        paddleX = 0;
+}
