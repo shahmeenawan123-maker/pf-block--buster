@@ -10,6 +10,18 @@ void saveGame()
 	}
 	gameState = MENU;
 }
+bool loadGame()
+{
+	ifstream file("savegame.txt");
+	if (!(file >> score >> lives))
+		return false;
+	for (int i = 0; i < ROWS; i++)
+		for (int j = 0; j < COLS; j++)
+			if (!(file >> bricks[i][j]))
+				return false;
+	paddleX = 256;
+	return true;
+}
 int main()
 {
 	sf::RenderWindow window(sf::VideoMode({ 600, 700 }), "Block Buster");
