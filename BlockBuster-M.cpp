@@ -218,3 +218,14 @@ void movePaddle()
     if (paddleX<0)
         paddleX = 0;
 }
+
+void placeBallOnPaddle()
+{
+    ballX = (paddleX+(paddleW/2))-(BALL_SIZE/2);
+    ballY = BALL_START_Y; //paddle's y - its own size also paddly y never changes so theres
+    
+    //resetting
+    dx = 0;
+    dy = 0;
+    ballLaunched = false;
+}
