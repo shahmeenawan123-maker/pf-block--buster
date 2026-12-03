@@ -243,7 +243,7 @@ void launchBall()
     ballLaunched = true;
 }
 
-void moveball()
+void moveBall()
 {
     ballX = ballX + dx; //step 1
     if ((ballX+12 > WIN_W) || (ballX < 0)) //then we check step 1
@@ -257,40 +257,40 @@ void moveball()
         ballY = ballY - dy;
         dy = -dy;
     }
-    if (ballY > WIN_H)
-        LIVES = LIVES - 1; //lose a life if it goes beyond bounds 
+    //if (ballY > WIN_H)
+       //lose a life if it goes beyond bounds , coded elsewhere. 
         
 }
 
-void BouncingOffPaddle()
+void bounceOnPaddle()
 {
-    if ((dy > 0) && (ballY >= PADDLE_Y) && (ballY <= PADDLE_Y + PADDLE_H) &&
-        (ballX >= paddleX) && (ballX <= paddleX + paddleW))
+    if ((dy > 0) && (ballX<=paddleX+paddleW)&&(paddleX<=ballX+BALL_SIZE)
+        &&(ballY+BALL_SIZE>=PADDLE_Y)&&(ballY<=PADDLE_Y+PADDLE_H))
     {
-        ballY = PADDLE_Y;
+        ballY = BALL_START_Y;
         dy = -5;
-        double width = paddleW;
-        double x = ballX;
-        double px = paddleX;
-        double part = (x + 6 - px) * 4 / width;
+        int part = (ballX + 6 - paddleX) * 4 / paddleW;
         if (part < 0)
             part = 0;
         if (part > 3)
             part = 3;
 
-        if ((part >= 0)&&(part<1))
+        if (part == 0)
         {
             dx = -6;
         }
-        if ((part >= 1) && (part <= 1))
+        if (part == 1)
         {
-            dx = -6;
+            dx = -3;
         }
-       
-
-
-
-  
+        if (part == 2)
+        {
+            dx = 3;
+        }
+        if (part == 3)
+        {
+            dx = 6;
+        }
 
     }
 }
