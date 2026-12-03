@@ -22,6 +22,28 @@ bool loadGame()
 	paddleX = 256;
 	return true;
 }
+void drawHUD(sf::RenderWindow& window)
+{
+	// 600 x 50 background strip across the top
+	sf::RectangleShape strip({ 600.f, 50.f });
+	strip.setFillColor(sf::Color(30, 30, 50));
+	window.draw(strip);
+
+	// Score text on the left
+	sf::Text scoreText(font, "Score: " + std::to_string(score), 24);
+	scoreText.setFillColor(sf::Color::White);
+	scoreText.setPosition({ 15.f, 10.f });
+	window.draw(scoreText);
+
+	// One red circle per life on the right
+	for (int i = 0; i < lives; i++)
+	{
+		sf::CircleShape life(10.f);
+		life.setFillColor(sf::Color::Red);
+		life.setPosition({ 480.f + i * 30.f, 15.f });
+		window.draw(life);
+	}
+}
 int main()
 {
 	sf::RenderWindow window(sf::VideoMode({ 600, 700 }), "Block Buster");
