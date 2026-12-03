@@ -1,3 +1,15 @@
+void saveGame()
+{
+	ofstream file("savegame.txt");
+	file << score << " " << lives << "\n";
+	for (int i = 0; i < ROWS; i++)
+	{
+		for (int j = 0; j < COLS; j++)
+			file << bricks[i][j] << " ";
+		file << "\n";
+	}
+	gameState = MENU;
+}
 int main()
 {
 	sf::RenderWindow window(sf::VideoMode({ 600, 700 }), "Block Buster");
