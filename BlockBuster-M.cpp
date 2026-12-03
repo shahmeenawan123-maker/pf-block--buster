@@ -24,6 +24,7 @@ int ballX = 300, ballY = 400;
 int dx = 0, dy = 0;
 bool ballLaunched = false;
 int score = 0;
+int LIVES = 3;
 
 
 // ================= SFML HELPERS (drawing, text, keys) =================
@@ -228,4 +229,68 @@ void placeBallOnPaddle()
     dx = 0;
     dy = 0;
     ballLaunched = false;
+}
+
+void launchBall()
+{
+    //check for space press lives in main.
+    dy = -5;
+    dx = rand() % 2;
+    if (dx == 0)
+        dx = -3;
+    else
+        dx = 3;
+    ballLaunched = true;
+}
+
+void moveball()
+{
+    ballX = ballX + dx; //step 1
+    if ((ballX+12 > WIN_W) || (ballX < 0)) //then we check step 1
+    {
+        ballX = ballX - dx; //first we reverse, then chng the dx val
+        dx = -dx; 
+    }
+    ballY = ballY + dy;
+    if (ballY < HUD_H) //window is 0 at the top and 700 at the bottom
+    {
+        ballY = ballY - dy;
+        dy = -dy;
+    }
+    if (ballY > WIN_H)
+        LIVES = LIVES - 1; //lose a life if it goes beyond bounds 
+        
+}
+
+void BouncingOffPaddle()
+{
+    if ((dy > 0) && (ballY >= PADDLE_Y) && (ballY <= PADDLE_Y + PADDLE_H) &&
+        (ballX >= paddleX) && (ballX <= paddleX + paddleW))
+    {
+        ballY = PADDLE_Y;
+        dy = -5;
+        double width = paddleW;
+        double x = ballX;
+        double px = paddleX;
+        double part = (x + 6 - px) * 4 / width;
+        if (part < 0)
+            part = 0;
+        if (part > 3)
+            part = 3;
+
+        if ((part >= 0)&&(part<1))
+        {
+            dx = -6;
+        }
+        if ((part >= 1) && (part <= 1))
+        {
+            dx = -6;
+        }
+       
+
+
+
+  
+
+    }
 }
