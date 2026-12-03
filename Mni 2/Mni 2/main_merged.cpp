@@ -87,6 +87,31 @@ void drawMenu(sf::RenderWindow& window)
 		window.draw(msg);
 	}
 }
+void drawGameOver(sf::RenderWindow& window)
+{
+	// Message: YOU WIN or GAME OVER
+	std::string message = playerWon ? "YOU WIN" : "GAME OVER";
+
+	sf::Text title(font, message, 56);
+	title.setFillColor(playerWon ? sf::Color::Green : sf::Color::Red);
+	sf::FloatRect tb = title.getLocalBounds();
+	title.setPosition({ (WIN_W - tb.size.x) / 2.f, 220.f });
+	window.draw(title);
+
+	// Final score
+	sf::Text scoreText(font, "Final score: " + std::to_string(score), 32);
+	scoreText.setFillColor(sf::Color::White);
+	sf::FloatRect sb = scoreText.getLocalBounds();
+	scoreText.setPosition({ (WIN_W - sb.size.x) / 2.f, 320.f });
+	window.draw(scoreText);
+
+	// Prompt
+	sf::Text prompt(font, "Press Enter", 24);
+	prompt.setFillColor(sf::Color::Yellow);
+	sf::FloatRect pb = prompt.getLocalBounds();
+	prompt.setPosition({ (WIN_W - pb.size.x) / 2.f, 400.f });
+	window.draw(prompt);
+}
 int main()
 {
 	sf::RenderWindow window(sf::VideoMode({ 600, 700 }), "Block Buster");
