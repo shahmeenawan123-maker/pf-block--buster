@@ -112,6 +112,80 @@ void drawGameOver(sf::RenderWindow& window)
 	prompt.setPosition({ (WIN_W - pb.size.x) / 2.f, 400.f });
 	window.draw(prompt);
 }
+void handleInput(sf::RenderWindow& window)
+{
+	pressedKey = 0;
+
+	while (const std::optional event = window.pollEvent())
+	{
+		if (event->is<sf::Event::Closed>())
+			window.close();
+		else if (const auto* key = event->getIf<sf::Event::KeyPressed>())
+		{
+			if (key->code == sf::Keyboard::Key::Space)
+				pressedKey = LAUNCH; // the key the player pressed
+			// ... Enter, Escape, Up, Down in the same way
+			else if (key->code == sf::Keyboard::Key::Enter)
+				pressedKey = ENTER;
+			else if (key->code == sf::Keyboard::Key::Escape)
+				pressedKey = ESCAPE;
+			else if (key->code == sf::Keyboard::Key::Up)
+				pressedKey = UP;
+			else if (key->code == sf::Keyboard::Key::Down)
+				pressedKey = DOWN;
+		}
+	}
+
+	switch (gameState)
+	{
+	case MENU:
+		if (pressedKey == UP && menuChoice > 0)
+			menuChoice = menuChoice - 1;
+		else if (pressedKey == DOWN && menuChoice < 2)
+			menuChoice = menuChoice + 1;
+		else if (pressedKey == ESCAPE)
+			gameState = MENU;
+		else if (pressedKey == ENTER)
+		{
+			if (menuChoice == 0)
+			{
+				score = 0;
+				lives = 3;
+				paddleX = 256;
+				if (loadLevel())
+				{
+					placeBallOnPaddle();
+					gameState = PLAYING;
+				}
+			}
+			else if (menuChoice == 1)
+			{
+				if (loadGame())
+				{
+					placeBallOnPaddle();
+					gameState = PLAYING;
+				}
+				else
+					Empty = true;
+			}
+			else if (menuChoice == 2)
+				window.close();
+		}
+		break;
+
+	case PLAYING:
+		if (pressedKey == LAUNCH && !ballLaunched)
+			launchBall();
+		if (pressedKey == ESCAPE)
+			saveGame();
+		break;
+
+	case GAME_OVER:
+		if (pressedKey == ENTER)
+			gameState = MENU;
+		break;
+	}
+}
 int main()
 {
 	sf::RenderWindow window(sf::VideoMode({ 600, 700 }), "Block Buster");
