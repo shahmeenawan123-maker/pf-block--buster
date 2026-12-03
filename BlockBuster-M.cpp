@@ -24,6 +24,7 @@ int ballX = 300, ballY = 400;
 int dx = 0, dy = 0;
 bool ballLaunched = false;
 int score = 0;
+int LIVES = 3;
 
 
 // ================= SFML HELPERS (drawing, text, keys) =================
@@ -200,5 +201,96 @@ void drawBricks(sf::RenderWindow& window)
                 drawBrick(window, i, j, bricks[i][j]);
             }
         }
+    }
+}
+
+void movePaddle()
+{
+    if (rightHeld())
+        paddleX = paddleX + PADDLE_SPEED;
+
+    if (leftHeld())
+        paddleX=paddleX - PADDLE_SPEED;
+
+    //clamping step.
+    if (paddleX+paddleW>WIN_W)
+        paddleX = WIN_W-paddleW;
+
+    if (paddleX<0)
+        paddleX = 0;
+}
+
+void placeBallOnPaddle()
+{
+    ballX = (paddleX+(paddleW/2))-(BALL_SIZE/2);
+    ballY = BALL_START_Y; //paddle's y - its own size also paddly y never changes so theres
+    
+    //resetting
+    dx = 0;
+    dy = 0;
+    ballLaunched = false;
+}
+
+void launchBall()
+{
+    //check for space press lives in main.
+    dy = -5;
+    dx = rand() % 2;
+    if (dx == 0)
+        dx = -3;
+    else
+        dx = 3;
+    ballLaunched = true;
+}
+
+void moveBall()
+{
+    ballX = ballX + dx; //step 1
+    if ((ballX+12 > WIN_W) || (ballX < 0)) //then we check step 1
+    {
+        ballX = ballX - dx; //first we reverse, then chng the dx val
+        dx = -dx; 
+    }
+    ballY = ballY + dy;
+    if (ballY < HUD_H) //window is 0 at the top and 700 at the bottom
+    {
+        ballY = ballY - dy;
+        dy = -dy;
+    }
+    //if (ballY > WIN_H)
+       //lose a life if it goes beyond bounds , coded elsewhere. 
+        
+}
+
+void bounceOnPaddle()
+{
+    if ((dy > 0) && (ballX<=paddleX+paddleW)&&(paddleX<=ballX+BALL_SIZE)
+        &&(ballY+BALL_SIZE>=PADDLE_Y)&&(ballY<=PADDLE_Y+PADDLE_H))
+    {
+        ballY = BALL_START_Y;
+        dy = -5;
+        int part = (ballX + 6 - paddleX) * 4 / paddleW;
+        if (part < 0)
+            part = 0;
+        if (part > 3)
+            part = 3;
+
+        if (part == 0)
+        {
+            dx = -6;
+        }
+        if (part == 1)
+        {
+            dx = -3;
+        }
+        if (part == 2)
+        {
+            dx = 3;
+        }
+        if (part == 3)
+        {
+            dx = 6;
+        }
+
     }
 }
