@@ -18,5 +18,8 @@
     <ClCompile Include="BlockBuster-M.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="BlockBuster-Merged.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>
