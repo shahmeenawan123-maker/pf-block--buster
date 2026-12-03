@@ -18,6 +18,24 @@ int lives = START_LIVES;
 void placeBallOnPaddle() {}   // Person 1 ka, abhi khali
 void spawnPowerUp(int row, int col) {}   // Person 3 ka, abhi khali
 
+/////// added cleargame(); function and updated savegame(); function
+void clearSave() { ofstream f("savegame.txt"); }
+void saveGame()
+{
+    ofstream file("savegame.txt");
+    file << score << " " << lives << "\n";
+    for (int i = 0; i < ROWS; i++)
+    {
+        for (int j = 0; j < COLS; j++)
+            file << bricks[i][j] << " ";
+        file << "\n";
+    }
+    gameState = MENU;
+}
+
+
+
+
 
 bool hitBricks() {
     int cornersX[4] = { ballX, ballX + BALL_SIZE, ballX,               ballX + BALL_SIZE };
