@@ -44,6 +44,49 @@ void drawHUD(sf::RenderWindow& window)
 		window.draw(life);
 	}
 }
+void drawMenu(sf::RenderWindow& window)
+{
+	// Title
+	sf::Text title(font, "BLOCK BUSTER", 48);
+	title.setFillColor(sf::Color::Cyan);
+	sf::FloatRect tb = title.getLocalBounds();
+	title.setPosition({ (WIN_W - tb.size.x) / 2.f, 120.f });   // centered horizontally
+	window.draw(title);
+
+	// The three options, in the required order
+	std::string options[3] = { "New Game", "Continue", "Exit" };
+
+	for (int i = 0; i < 3; i++)
+	{
+		sf::Text text(font, options[i], 32);
+
+		if (i == menuChoice)
+			text.setFillColor(sf::Color::Yellow);   // selected option
+		else
+			text.setFillColor(sf::Color::White);
+
+		sf::FloatRect b = text.getLocalBounds();
+		text.setPosition({ (WIN_W - b.size.x) / 2.f, 280.f + i * 60.f });
+		window.draw(text);
+
+		// Arrow beside the selected option
+		if (i == menuChoice)
+		{
+			sf::Text arrow(font, ">", 32);
+			arrow.setFillColor(sf::Color::Yellow);
+			arrow.setPosition({ (WIN_W - b.size.x) / 2.f - 40.f, 280.f + i * 60.f });
+			window.draw(arrow);
+		}
+	}
+	if (Empty)
+	{
+		sf::Text msg(font, "No saved game", 24);
+		msg.setFillColor(sf::Color::Red);
+		sf::FloatRect mb = msg.getLocalBounds();
+		msg.setPosition({ (WIN_W - mb.size.x) / 2.f, 480.f });   // below the Exit option
+		window.draw(msg);
+	}
+}
 int main()
 {
 	sf::RenderWindow window(sf::VideoMode({ 600, 700 }), "Block Buster");
