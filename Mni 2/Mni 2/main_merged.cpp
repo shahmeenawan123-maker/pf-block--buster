@@ -44,6 +44,7 @@ void drawHUD(sf::RenderWindow& window)
 		window.draw(life);
 	}
 }
+
 void drawMenu(sf::RenderWindow& window)
 {
 	// Title
@@ -87,6 +88,7 @@ void drawMenu(sf::RenderWindow& window)
 		window.draw(msg);
 	}
 }
+
 void drawGameOver(sf::RenderWindow& window)
 {
 	// Message: YOU WIN or GAME OVER
@@ -112,6 +114,7 @@ void drawGameOver(sf::RenderWindow& window)
 	prompt.setPosition({ (WIN_W - pb.size.x) / 2.f, 400.f });
 	window.draw(prompt);
 }
+
 void handleInput(sf::RenderWindow& window)
 {
 	pressedKey = 0;
@@ -186,6 +189,25 @@ void handleInput(sf::RenderWindow& window)
 		break;
 	}
 }
+void updateGame()
+{
+	if (gameState != PLAYING) return;
+
+	movePaddle();
+	if (!ballLaunched)
+		placeBallOnPaddle();   // ball follows the paddle until launched
+	else
+	{
+		moveBall();
+		bounceOnPaddle();
+		if (hitBricks())
+			dy = -dy;
+	}
+	checkWin();
+	checkBallLost();
+}
+
+
 int main()
 {
 	sf::RenderWindow window(sf::VideoMode({ 600, 700 }), "Block Buster");
