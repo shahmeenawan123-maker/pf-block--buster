@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="BlockBuster-M.vcxproj" />
+  <Project Path="BlockBuster-M.vcxproj" Id="638d177e-0fa1-4b3a-bccf-39b4363b2c12" />
 </Solution>
