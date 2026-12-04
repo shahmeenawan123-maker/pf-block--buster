@@ -208,6 +208,41 @@ void updateGame()
 }
 
 
+void drawGame(sf::RenderWindow& window)
+{
+	window.clear(sf::Color::Black);
+
+	switch (gameState)
+	{
+	case MENU:
+		drawMenu(window);
+		break;
+
+	case PLAYING:
+	{
+		drawBricks(window);
+		drawHUD(window);
+
+		// paddle
+		sf::RectangleShape p({ (float)paddleW, (float)PADDLE_H });
+		p.setPosition({ paddleX, (float)PADDLE_Y });
+		window.draw(p);
+
+		// ball
+		sf::RectangleShape b({ BALL_SIZE, BALL_SIZE });
+		b.setPosition({ ballX, ballY });
+		window.draw(b);
+		break;
+	}
+
+	case GAME_OVER:
+		drawGameOver(window);
+		break;
+	}
+
+	window.display();
+}
+
 int main()
 {
 	sf::RenderWindow window(sf::VideoMode({ 600, 700 }), "Block Buster");
